@@ -1,0 +1,7 @@
+id,name,email,date
+1,John Smith,john@example.com,2026-12-20
+2,Sarah Lee,sarah@example.com,2026-12-21
+3,,alex@example.com,2026-12-22
+4,David Brown,david@example.com,invalid
+2,Sarah Lee,sarah@example.com,2026-12-21
+5,Emma Wilson,,2026-12-24
