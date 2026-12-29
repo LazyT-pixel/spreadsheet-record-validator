@@ -66,7 +66,7 @@ def generate_report(records: pd.DataFrame) -> dict[str, int]:
 def main() -> None:
     """Load, validate and report on the records file."""
     try:
-        records = load_records("data/edge_case.csv")
+        records = load_records("data/records.csv")
         validate_schema(records)
 
         report = generate_report(records)
