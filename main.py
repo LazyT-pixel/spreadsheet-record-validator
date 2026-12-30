@@ -1,4 +1,5 @@
 import pandas as pd
+import argparse
 
 REQUIRED_COLUMNS = {"id", "name", "email", "date"}
 
@@ -63,10 +64,10 @@ def generate_report(records: pd.DataFrame) -> dict[str, int]:
     }
 
 
-def main() -> None:
+def main(file_path) -> None:
     """Load, validate and report on the records file."""
     try:
-        records = load_records("data/records.csv")
+        records = load_records(file_path)
         validate_schema(records)
 
         report = generate_report(records)
@@ -76,4 +77,16 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+    description="Validate CSV records and generate a summary report"
+    )
+
+    parser.add_argument(
+    "file_path",
+    nargs="?",
+    default="data/records.csv",
+    help="Path to the CSV file to validate."
+    )
+
+    args = parser.parse_args()
+    main(args.file_path)

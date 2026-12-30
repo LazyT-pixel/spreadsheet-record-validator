@@ -8,7 +8,7 @@ Large data files often contain malformed records caused by human error or earlie
 
 ## How does it work?
 
-The program loads `data/records.csv` and confirms that it has the required columns: `id`, `name`, `email`, and `date`. It then checks every record and prints a summary:
+The program loads the CSV file you choose, or `data/records.csv` if you don't name one, and confirms that it has the required columns: `id`, `name`, `email`, and `date`. It then checks every record and prints a summary:
 
     {'total_records': 6, 'missing_records': 2, 'duplicate_records': 2, 'invalid_dates': 1, 'problematic_records': 5, 'valid_records': 1}
 
@@ -20,6 +20,7 @@ Anyone who works with a lot of data but lacks the time or tools to check it all 
 
 ## Features
 
+- Checks any CSV file you name on the command line
 - Confirms that all required columns are present, and names any that are missing
 - Finds records with missing values
 - Finds records that share the same `id`
@@ -47,7 +48,7 @@ These commands are for Windows. On macOS or Linux, use `python3` to create the e
 
 ## Usage
 
-1. Save your data as `data/records.csv`, replacing the sample file. The first row must contain the column names:
+1. Prepare a CSV file. The first row must contain the column names:
 
    ```csv
    id,name,email,date
@@ -55,13 +56,19 @@ These commands are for Windows. On macOS or Linux, use `python3` to create the e
    2,Sarah Lee,sarah@example.com,2026-12-21
    ```
 
-2. Run the program from the project folder:
+2. Run the program from the project folder, followed by the path to your file:
+
+   ```powershell
+   .venv\Scripts\python.exe main.py "C:\path\to\your_file.csv"
+   ```
+
+   Keep the quotes if the path contains spaces. If you leave the path out, the program checks the sample file, `data/records.csv`:
 
    ```powershell
    .venv\Scripts\python.exe main.py
    ```
 
-The summary is printed in the terminal. If the file or a required column is missing, an error message is printed instead.
+The summary is printed in the terminal. If the file or a required column is missing, an error message is printed instead. To see the available options, run `main.py` with `--help`.
 
 ## Testing
 
@@ -79,7 +86,7 @@ The tests cover valid records, missing values, duplicate IDs, invalid dates, rec
 - **Mixed date formats can be flagged by mistake.** The expected format is normally taken from the first date in the file, so valid dates written in another style may be counted as invalid. Use one format throughout, such as `2026-12-20`.
 - **Only empty values count as missing.** Cells that contain only spaces are accepted, as are very short values such as a single letter.
 - **Duplicates are found by `id` only.** The same person entered twice under different IDs isn't detected.
-- **The file path and columns are fixed.** Checking a different file or set of columns means editing the code.
+- **The required columns are fixed.** You can choose which file to check, but checking a different set of columns means editing the code.
 - **The report contains counts only.** It doesn't show which records have problems, and the program doesn't fix them. You need to find and correct them in the file yourself.
 
 ## Future Development
